@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+core,by.gstu.ipprpo.core,Author,21,0,0,0,7,0,4,0,4,0
+core,by.gstu.ipprpo.core,Book,39,0,0,0,11,0,6,0,6,0
+core,by.gstu.ipprpo.core,BookRepository,202,0,8,0,31,0,9,0,5,0
+core,by.gstu.ipprpo.core,Publisher,12,0,0,0,5,0,3,0,3,0

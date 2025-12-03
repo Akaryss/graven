@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">by.gstu.ipprpo.core</a> &gt; <span class="el_source">BookRepository.java</span></div><h1>BookRepository.java</h1><pre class="source lang-java linenums">package by.gstu.ipprpo.core;
+import java.util.*;
+
+<span class="nc" id="L4">public class BookRepository {</span>
+<span class="nc" id="L5">    private List&lt;Book&gt; books = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L6">    private List&lt;Author&gt; authors = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L7">    private List&lt;Publisher&gt; publishers = new ArrayList&lt;&gt;();</span>
+
+    public void addSampleData() {
+<span class="nc" id="L10">        Author a1 = new Author(&quot;Лев Толстой&quot;, 85);</span>
+<span class="nc" id="L11">        Author a2 = new Author(&quot;Фёдор Достоевский&quot;, 7);</span>
+<span class="nc" id="L12">        Author a3 = new Author(&quot;Александр Пушкин&quot;, 45);</span>
+
+<span class="nc" id="L14">        Publisher p1 = new Publisher(&quot;АСТ&quot;);</span>
+<span class="nc" id="L15">        Publisher p2 = new Publisher(&quot;Эксмо&quot;);</span>
+<span class="nc" id="L16">        Publisher p3 = new Publisher(&quot;Азбука&quot;);</span>
+
+<span class="nc" id="L18">        books.add(new Book(&quot;Война и мир&quot;, a1, p1, 1869));</span>
+<span class="nc" id="L19">        books.add(new Book(&quot;Преступление и наказание&quot;, a2, p2, 1866));</span>
+<span class="nc" id="L20">        books.add(new Book(&quot;Евгений Онегин&quot;, a3, p3, 1833));</span>
+<span class="nc" id="L21">        books.add(new Book(&quot;Анна Каренина&quot;, a1, p1, 1877));</span>
+<span class="nc" id="L22">        books.add(new Book(&quot;Идиот&quot;, a2, p2, 1869));</span>
+
+<span class="nc" id="L24">        authors.addAll(Arrays.asList(a1, a2, a3));</span>
+<span class="nc" id="L25">        publishers.addAll(Arrays.asList(p1, p2, p3));</span>
+<span class="nc" id="L26">    }</span>
+
+    public List&lt;Book&gt; findBooksByPublisher(String publisherName) {
+<span class="nc" id="L29">        List&lt;Book&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L30" title="All 2 branches missed.">        for (Book b : books) {</span>
+<span class="nc bnc" id="L31" title="All 2 branches missed.">            if (b.getPublisher().getName().equalsIgnoreCase(publisherName)) {</span>
+<span class="nc" id="L32">                result.add(b);</span>
+            }
+<span class="nc" id="L34">        }</span>
+<span class="nc" id="L35">        return result;</span>
+    }
+
+    public List&lt;Author&gt; filterAuthorsByPublications(int minCount) {
+<span class="nc" id="L39">        List&lt;Author&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L40" title="All 2 branches missed.">        for (Author a : authors) {</span>
+<span class="nc bnc" id="L41" title="All 2 branches missed.">            if (a.getPublicationsCount() &gt;= minCount) {</span>
+<span class="nc" id="L42">                result.add(a);</span>
+            }
+<span class="nc" id="L44">        }</span>
+<span class="nc" id="L45">        return result;</span>
+    }
+
+<span class="nc" id="L48">    public List&lt;Book&gt; getAllBooks() { return books; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
